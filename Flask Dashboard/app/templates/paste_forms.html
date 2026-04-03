@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+<body class="bg-red-500">
+
+<div class="container mt-5">
+
+    <h3 class="mb-4">Suivi production Pâte à tartiner</h3>
+
+    <form method="post">
+        {{ form.hidden_tag() }}
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Informations Pâte à tartiner
+            </div>
+            <div class="card-body">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.date.id }}" class="form-label">Date</label>
+                        {{ form.date(class="form-control") }}
+                        {% if form.date.errors %}
+                            <div class="text-danger">{{ form.date.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.produit.id }}" class="form-label">Produit</label>
+                        {{ form.produit(class="form-control") }}
+                        {% if form.produit.errors %}
+                            <div class="text-danger">{{ form.produit.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                Matières premières mises en œuvre
+            </div>
+            <div class="card-body">
+
+                <table class="table table-striped table-bordered">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Ingrédient</th>
+                            <th>Quantité</th>
+                            <th>Numéro de lot</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fruit à coques</td>
+                            <td>{{ form.fruit_a_coques_quantite(class="form-control") }}</td>
+                            <td>{{ form.fruit_a_coques_lot(class="form-control") }}</td>
+                        </tr>
+                        <tr>
+                            <td>Chocolat</td>
+                            <td>{{ form.chocolat_quantite(class="form-control") }}</td>
+                            <td>{{ form.chocolat_lot(class="form-control") }}</td>
+                        </tr>
+                        <tr>
+                            <td>Sucre glace</td>
+                            <td>{{ form.sucre_glace_quantite(class="form-control") }}</td>
+                            <td>{{ form.sucre_glace_lot(class="form-control") }}</td>
+                        </tr>
+                        <tr>
+                            <td>Huile pépin</td>
+                            <td>{{ form.huile_pepin_quantite(class="form-control") }}</td>
+                            <td>{{ form.huile_pepin_lot(class="form-control") }}</td>
+                        </tr>
+                        <tr>
+                            <td>Cacao</td>
+                            <td>{{ form.cacao_quantite(class="form-control") }}</td>
+                            <td>{{ form.cacao_lot(class="form-control") }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4 mx-auto text-center">
+            <div class="card-header bg-info text-white">
+                Date de production Jour 1
+            </div>
+
+            <div class="card-body">
+                <div class="col-md-auto">
+                    <label class="form-label">Date</label>
+                    {{ form.date_prod(class="form-control") }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Fin de production
+            </div>
+
+
+            <div class="card-body">
+                <table class="table table-striped table-bordered">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Quantité produite</th>
+                            <th>Numéro de lot</th>
+                            <th>DLC</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                {{ form.nombre(class="form-control") }}
+                            </td>
+                            <td>
+                                {{ form.lot_n(class="form-control") }}
+                            </td>
+                            <td>
+                                {{ form.dlc(class="form-control") }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+
+    </form>
+
+</div>
+</body>
+{% endblock %}

@@ -26,6 +26,11 @@
                     {% if current_user.is_admin %}
                     <a class="nav-link text-warning" href="{{ url_for('admin.admin_users') }}">Gestion Utilisateurs</a>
                     {% endif %}
+
+                    {% if current_user.is_delivery%}
+                    <a class="nav-link text-warning" href="{{ url_for('paste.paste_form') }}">Remplir un formulaire</a>
+                    {% endif %}
+
                     <a class="nav-link text-danger" href="{{ url_for('auth.logout') }}">Déconnexion</a>
                 </div>
             </div>
