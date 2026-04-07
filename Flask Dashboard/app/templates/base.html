@@ -25,6 +25,7 @@
                     
                     {% if current_user.is_admin %}
                     <a class="nav-link text-warning" href="{{ url_for('admin.admin_users') }}">Gestion Utilisateurs</a>
+                    <a class="nav-link text-warning" href="{{ url_for('paste.paste_form') }}">Remplir un formulaire</a>
                     {% endif %}
 
                     {% if current_user.is_delivery%}

@@ -1,9 +1,15 @@
-from flask import Blueprint, flash, render_template
-from flask_login import login_required
+from flask import Blueprint, abort, flash, render_template
+from flask_login import login_required, current_user
 from .forms import PasteForm
-from ..models import Paste, db
+from ..models import Paste, db, User
 
 paste_bp = Blueprint('paste', __name__)
+
+@paste_bp.before_request
+@login_required
+def restrict_access():
+    if not current_user.is_delivery or not current_user.is_admin:
+        abort(403)
 
 @paste_bp.route('/paste_form', methods=['GET', 'POST'])
 @login_required
@@ -33,4 +39,5 @@ def paste_form():
         # Redirect or flash message
         flash('Données enregistrées avec succès!', 'success')
         return render_template('paste_forms.html', form=form)
+           
     return render_template('paste_forms.html', form=form)
