@@ -8,7 +8,7 @@ paste_bp = Blueprint('paste', __name__)
 @paste_bp.before_request
 @login_required
 def restrict_access():
-    if not current_user.is_delivery or not current_user.is_admin:
+    if not (current_user.is_delivery or current_user.is_admin):
         abort(403)
 
 @paste_bp.route('/paste_form', methods=['GET', 'POST'])
