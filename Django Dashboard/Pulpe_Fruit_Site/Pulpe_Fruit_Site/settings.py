@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'Enterprise_Resource_Planning',
 ]
 
 MIDDLEWARE = [
@@ -74,8 +75,15 @@ WSGI_APPLICATION = 'Pulpe_Fruit_Site.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'pulpe_fruit_db',      # Nom de la BDD créée à l'étape 2
+        'USER': 'Python',      # Souvent 'root' en local
+        'PASSWORD': 'Python123', # Ton mot de passe MySQL
+        'HOST': '127.0.0.1',            # Ou 'localhost'
+        'PORT': '3306',                 # Port par défaut de MySQL
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
@@ -115,3 +123,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+LOGIN_URL = 'login'              # Nom de la page de login
+LOGIN_REDIRECT_URL = 'dashboard' # Où aller après s'être connecté
+LOGOUT_REDIRECT_URL = 'login'    # Où aller après s'être déconnecté

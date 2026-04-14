@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="p-5 mb-4 bg-white border rounded-3 shadow-sm">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold text-primary">Tableau de Bord</h1>
+                <p class="col-12 col-md-8 fs-4 px-0">
+                    Bonjour <strong>{{ user.username }}</strong> ! 👋 <br>
+                    Vous êtes maintenant connecté à l'interface sécurisée de Pulpe Fruit.
+                </p>
+                <hr class="my-4">
+                
+                {% if user.is_staff %}
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <div class="fw-bold">
+                        🛡️ Mode Administrateur activé. Vous avez accès au panneau de gestion.
+                    </div>
+                </div>
+                <a href="{% url 'admin:index' %}" class="btn btn-primary btn-lg">Accéder à l'administration</a>
+                {% else %}
+                <div class="alert alert-info" role="alert">
+                    Vous avez un accès "Utilisateur" standard pour le suivi de production.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 px-3">
+    <div class="col-12 col-sm-6 col-lg-4 mb-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Statut de connexion</h5>
+                <p class="card-text text-success">● Opérationnel</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4 mb-3">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">ID Utilisateur</h5>
+                <p class="card-text">#{{ user.id }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
