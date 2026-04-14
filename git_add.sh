@@ -1,28 +1,38 @@
-# Initialisation d'un fichier temporaire pour le message
-msg_file=$(mktemp)
-echo "RÉSUMÉ DES MODIFICATIONS :" > "$msg_file"
-echo "" >> "$msg_file"
+msg_file="git_msg_temp.txt"
+> "$msg_file"
 
-# Boucle sur chaque fichier modifié
-for file in $(git diff --name-only); do
+# On récupère :
+# 1. Les fichiers modifiés (m)
+# 2. Les nouveaux fichiers non-ignorés (o)
+files=$(git ls-files --modified --others --exclude-standard)
+
+if [ -z "$files" ]; then
+    echo "Rien à commiter (tout est à jour ou ignoré)."
+    exit
+fi
+
+for file in $files; do
     clear
     echo "--- FICHIER : $file ---"
-    git diff "$file" | grep '^+' | grep -v '+++' # Affiche juste les ajouts pour aller vite
+    # Aperçu des changements (diff) ou du contenu (si nouveau)
+    git diff "$file" | grep '^+' | grep -v '+++' || head -n 5 "$file"
     echo "------------------------"
-    read -p "Qu'as-tu changé dans $file ? " desc
     
-    if [ -z "$desc" ]; then desc="Modification mineure"; fi
+    read -p "Commentaire pour $file : " desc
     
-    # On ajoute la ligne au fichier temporaire et on 'stage' le fichier
-    echo "- $file : $desc" >> "$msg_file"
+    if [ -n "$desc" ]; then
+        echo "$desc" >> "$msg_file"
+    else
+        echo "Modification de $file" >> "$msg_file"
+    fi
+    
     git add "$file"
 done
 
-# On termine par un seul gros commit avec le message construit
 clear
-echo "Validation du gros commit..."
-git commit -F "$msg_file"
+echo "Message final :"
+cat "$msg_file"
+echo "------------------------"
 
-# Nettoyage
+git commit -F "$msg_file"
 rm "$msg_file"
-echo "Terminé ! Ton commit contient le détail par fichier."
