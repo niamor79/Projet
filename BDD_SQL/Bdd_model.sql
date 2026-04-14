@@ -8,9 +8,9 @@ DROP TABLE IF EXISTS stocks;
 DROP TABLE IF EXISTS recipes;
 DROP TABLE IF EXISTS ingredients;
 
--- ------------------------------ --
--- Création des nouvelles tables  --
--- ------------------------------ --
+-- ----------------------------- --
+-- Création des nouvelles tables --
+-- ----------------------------- --
 
 CREATE TABLE recipes (
     pk_recipe_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -59,7 +59,9 @@ CREATE TABLE products_stocks (
     pk_product_stock_id INT AUTO_INCREMENT PRIMARY KEY,
     fk_product_id INT NOT NULL,
     fk_stock_id INT NOT NULL,
-    use_value FLOAT NOT NULL
+    use_value FLOAT NOT NULL,
+    CONSTRAINT k_products_to_products_stocks FOREIGN KEY (fk_product_id) REFERENCES products(pk_product_id),
+    CONSTRAINT k_stocks_to_products_stocks FOREIGN KEY (fk_stock_id) REFERENCES stocks(pk_stock_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ------------------------------------ --
@@ -86,11 +88,3 @@ SELECT recipes.pk_recipe_id, ingredients.pk_ingredient_id, 1
 FROM recipes, ingredients
 WHERE recipes.name = 'Confiture Papaye'
 AND ingredients.name = 'Fraise';
-
--- Exemple : insérer la recette Confiture Fraise avec l'ingrédient Fraise
--- INSERT INTO recipes_ingredients (fk_recipe_id, fk_ingredient_id, require_value)
--- VALUES (
---     (SELECT pk_recipe_id FROM recipes WHERE name = 'Confiture Fraise' AND version = 1),
---     (SELECT pk_ingredient_id FROM ingredients WHERE name = 'Fraise'),
---     1
--- );
