@@ -1,38 +1,26 @@
-msg_file="git_msg_temp.txt"
-> "$msg_file"
-
-# On récupère :
-# 1. Les fichiers modifiés (m)
-# 2. Les nouveaux fichiers non-ignorés (o)
+# On récupère les fichiers modifiés et nouveaux (respecte le .gitignore)
 files=$(git ls-files --modified --others --exclude-standard)
 
 if [ -z "$files" ]; then
-    echo "Rien à commiter (tout est à jour ou ignoré)."
-    exit
+    echo "Rien à commiter."
+    exit 0
 fi
 
 for file in $files; do
     clear
     echo "--- FICHIER : $file ---"
-    # Aperçu des changements (diff) ou du contenu (si nouveau)
-    git diff "$file" | grep '^+' | grep -v '+++' || head -n 5 "$file"
+    # Aperçu rapide des changements
+    git diff "$file" 2>/dev/null | grep '^+' | grep -v '+++' || head -n 5 "$file"
     echo "------------------------"
     
-    read -p "Commentaire pour $file : " desc
+    read -p "Message pour ce commit ($file) : " msg
     
-    if [ -n "$desc" ]; then
-        echo "$desc" >> "$msg_file"
+    if [ -n "$msg" ]; then
+        git add "$file"
+        git commit -m "$msg"
     else
-        echo "Modification de $file" >> "$msg_file"
+        echo "Saut de $file (pas de message saisi)."
     fi
-    
-    git add "$file"
 done
 
-clear
-echo "Message final :"
-cat "$msg_file"
-echo "------------------------"
-
-git commit -F "$msg_file"
-rm "$msg_file"
+echo "✅ Tous les fichiers ont été commités individuellement !"
