@@ -26,4 +26,8 @@ urlpatterns = [
     
     # Ta page d'accueil (le dashboard)
     path('', views.dashboard, name='dashboard'),
+    
+    path('profil/', views.profil, name='profil'),
+    
+    path('gestion-utilisateurs/', views.admin_users, name='admin_users'),
 ]

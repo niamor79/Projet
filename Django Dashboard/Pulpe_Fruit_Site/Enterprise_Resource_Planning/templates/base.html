@@ -11,7 +11,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container-fluid">
             {% if user.is_authenticated %}
-                <a class="navbar-brand" href="#">Bonjour, {{ user.username }}</a>
+                <a class="navbar-brand" href="#">Bonjour, {{ user.get_full_name|default:user.username }}</a>
             {% else %}
                 <a class="navbar-brand" href="#">ERP-Admin</a>
             {% endif %}
@@ -26,8 +26,7 @@
                     <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
                     
                     {% if user.is_staff %}
-                        <a class="nav-link text-warning" href="{% url 'admin:index' %}">Gestion Admin</a>
-                        <a class="nav-link text-warning" href="#">Remplir un formulaire</a>
+                        <a class="nav-link text-warning" href="{% url 'admin_users' %}">Gestion Admin</a>
                     {% endif %}
 
                     <form action="{% url 'logout' %}" method="post" style="display:inline;">
