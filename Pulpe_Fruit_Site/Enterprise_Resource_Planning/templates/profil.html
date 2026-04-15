@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">Mon Profil</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ user.username.0|upper }}
+                    </div>
+                </div>
+                
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Nom d'utilisateur :</strong>
+                        <span>{{ user.username }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Nom Complet :</strong>
+                        <span>{{ user.get_full_name|default:user.username }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Type d'utilisateur :</strong>
+                        {% if user.is_superuser %}
+                            <span class="badge bg-danger rounded-pill">Administrateur</span>
+                        {% else %}
+                            <span class="badge bg-secondary rounded-pill">Utilisateur Standard</span>
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center"> 
+                        <strong>Profession :</strong>
+                        {% if "Livreur" in user.groups.all.0.name %}
+                            <span class="badge bg-info rounded-pill">Livreur</span>
+                        {% else %}
+                            <span class="badge bg-light text-dark rounded-pill">Personnel Interne</span>
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>ID Session :</strong>
+                        <span class="text-success small">#{{ user.id }}</span>
+                    </li>
+                </ul>
+
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Retour au Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
