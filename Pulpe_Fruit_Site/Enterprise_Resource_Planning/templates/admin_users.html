@@ -1,125 +1,187 @@
 {% extends 'base.html' %}
+
 {% block content %}
 <style>
-    /* Empêche le tableau responsive de couper le dropdown */
+    /* --- CONFIGURATION DES TABLEAUX --- */
+    
+    /* Empêche le tableau responsive de couper le menu déroulant (dropdown) */
     .table-responsive {
         overflow: visible !important;
     }
 
-    /* Optionnel : fixe la largeur de la colonne actions pour éviter les sauts de ligne */
-    td:last-child {
-        width: 120px;
+    /* Fixe la largeur sur Desktop pour éviter les décalages */
+    @media (min-width: 992px) {
+        .col-actions {
+            width: 120px;
+        }
+    }
+
+    /* --- MODE MOBILE (CARTES) --- */
+    @media (max-width: 768px) {
+        /* Masquer l'en-tête du tableau sur petit écran */
+        .table-mobile-responsive thead {
+            display: none;
+        }
+
+        /* Transformer chaque ligne en une "carte" */
+        .table-mobile-responsive tr {
+            display: block;
+            margin-bottom: 1.5rem;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chaque cellule devient une ligne de contenu */
+        .table-mobile-responsive td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: none;
+            padding: 0.6rem 0.75rem;
+            text-align: right;
+        }
+
+        /* Injection du titre de la colonne via data-label */
+        .table-mobile-responsive td::before {
+            content: attr(data-label);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-right: 1rem;
+        }
+
+        /* Style spécifique pour la cellule Actions sur mobile */
+        .table-mobile-responsive td:last-child {
+            display: block;
+            text-align: center;
+            border-top: 1px solid #f8f9fa;
+            margin-top: 0.5rem;
+            width: 100% !important;
+        }
+
+        .table-mobile-responsive .dropdown-toggle {
+            width: 100%;
+        }
     }
 </style>
 
-<div class="row px-3 mb-4 align-items-center">
-    <div class="col">
-        <h2 class="fw-bold">Gestion des Utilisateurs</h2>
-    </div>
-    <div class="col text-end">
-        <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-warning shadow-sm">
-            Accéder à l'Admin Django
-        </a>
-    </div>
-</div>
-
-<div class="row px-3">
-    <div class="col-12 col-lg-4 mb-4">
-        <div class="card shadow-sm border-0">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Ajouter un utilisateur</h5>
-                <form method="POST">
-                    {% csrf_token %}
-                    <div class="mb-2">
-                        <input type="text" name="username" class="form-control" placeholder="Nom d'utilisateur" required>
-                    </div>
-                    <div class="mb-2">
-                        <input type="password" name="password" class="form-control" placeholder="Mot de passe" required>
-                    </div>
-                    <div class="row g-2 mb-2">
-                        <div class="col">
-                            <input type="text" name="firstname" class="form-control" placeholder="Prénom" required>
-                        </div>
-                        <div class="col">
-                            <input type="text" name="lastname" class="form-control" placeholder="Nom" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-check mb-2">
-                        <input type="checkbox" name="is_admin" class="form-check-input" id="checkAdmin">
-                        <label class="form-check-label" for="checkAdmin">Accès Admin (Staff)</label>
-                    </div>
-                    
-                    <div class="d-flex gap-2">
-                        <button type="submit" name="action" value="create" class="btn btn-primary w-100">Créer</button>
-                        <a href="{% url 'dashboard' %}" class="btn btn-light w-100">Annuler</a>
-                    </div>
-                </form>
-            </div>
+<div class="container-fluid py-4">
+    <div class="row px-3 mb-4 align-items-center">
+        <div class="col-12 col-md-6">
+            <h2 class="fw-bold m-0">Gestion des Utilisateurs</h2>
+        </div>
+        <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
+            <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-warning shadow-sm">
+                <i class="fas fa-user-shield me-2"></i>Accéder à l'Admin Django
+            </a>
         </div>
     </div>
 
-    <div class="col-12 col-lg-8">
-        <div class="table-responsive shadow-sm rounded">
-            <table class="table table-hover bg-white border mb-0">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Utilisateur</th>
-                        <th>Nom Complet</th>
-                        <th>Rôle</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="align-middle">
-                    {% for u in users %}
-                    <tr>
-                        <td>#{{ u.id }}</td>
-                        <td class="fw-bold text-primary">{{ u.username }}</td>
-                        <td>{{ u.first_name }} {{ u.last_name|upper }}</td>
-                        <td>
-                            {% if u.is_superuser %}
-                                <span class="badge bg-danger">SuperUser</span>
-                            {% elif u.is_staff %}
-                                <span class="badge bg-warning text-dark">Admin</span>
-                            {% endif %}
-
-                            {% for group in u.groups.all %}
-                                {% if group.name == "production_management" %}
-                                    <span class="badge bg-secondary">Gestion de la production</span>
-                                {% endif %}
-
-                                {% if group.name == "stock_management" %}
-                                    <span class="badge bg-secondary">Gestion des stocks</span>
-                                {% endif %}
-
-                                {% if group.name == "delivery_management" %}
-                                    <span class="badge bg-secondary">Gestion des livraisons</span>
-                                {% endif %}
-                            {% endfor %}
-                        </td>
-                        <td>
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdown{{u.id}}" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Gérer
-                                </button>
-                                <ul class="dropdown-menu shadow" aria-labelledby="dropdown{{u.id}}">
-                                    <li><a class="dropdown-item" href="{% url 'admin:auth_user_change' u.id %}">Modifier (Admin)</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <form method="POST" onsubmit="return confirm('Supprimer {{ u.username }} ?');">
-                                            {% csrf_token %}
-                                            <input type="hidden" name="user_id" value="{{ u.id }}">
-                                            <button type="submit" name="action" value="delete" class="dropdown-item text-danger">Supprimer</button>
-                                        </form>
-                                    </li>
-                                </ul>
+    <div class="row px-3">
+        <div class="col-12 col-lg-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title mb-3 fw-bold">Ajouter un utilisateur</h5>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <input type="text" name="username" class="form-control" placeholder="Nom d'utilisateur" required>
+                        </div>
+                        <div class="mb-2">
+                            <input type="password" name="password" class="form-control" placeholder="Mot de passe" required>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col">
+                                <input type="text" name="firstname" class="form-control" placeholder="Prénom" required>
                             </div>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                            <div class="col">
+                                <input type="text" name="lastname" class="form-control" placeholder="Nom" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input type="checkbox" name="is_admin" class="form-check-input" id="checkAdmin">
+                            <label class="form-check-label" for="checkAdmin">Accès Admin (Staff)</label>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="submit" name="action" value="create" class="btn btn-primary w-100">Créer</button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-light w-100">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+            <div class="table-responsive rounded">
+                <table class="table table-hover bg-white border mb-0 table-mobile-responsive">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Utilisateur</th>
+                            <th>Nom Complet</th>
+                            <th>Rôle</th>
+                            <th class="col-actions text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-middle">
+                        {% for u in users %}
+                        <tr>
+                            <td data-label="ID">#{{ u.id }}</td>
+                            <td data-label="Utilisateur" class="fw-bold text-primary">{{ u.username }}</td>
+                            <td data-label="Nom Complet">{{ u.first_name }} {{ u.last_name|upper }}</td>
+                            <td data-label="Rôle">
+                                {% if u.is_superuser %}
+                                    <span class="badge bg-danger">SuperUser</span>
+                                {% elif u.is_staff %}
+                                    <span class="badge bg-warning text-dark">Admin</span>
+                                {% endif %}
+
+                                {% for group in u.groups.all %}
+                                    <span class="badge bg-secondary">
+                                        {% if group.name == "production_management" %}Production
+                                        {% elif group.name == "stock_management" %}Stocks
+                                        {% elif group.name == "delivery_management" %}Livraisons
+                                        {% else %}{{ group.name }}{% endif %}
+                                    </span>
+                                {% endfor %}
+                            </td>
+                            <td data-label="Actions">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="dropdown{{u.id}}" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Gérer
+                                    </button>
+                                    <ul class="dropdown-menu shadow-lg border-0" aria-labelledby="dropdown{{u.id}}">
+                                        <li><a class="dropdown-item" href="{% url 'admin:auth_user_change' u.id %}">
+                                            <i class="fas fa-edit me-2"></i>Modifier
+                                        </a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form method="POST" onsubmit="return confirm('Supprimer {{ u.username }} ?');">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="user_id" value="{{ u.id }}">
+                                                <button type="submit" name="action" value="delete" class="dropdown-item text-danger">
+                                                    <i class="fas fa-trash-alt me-2"></i>Supprimer
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">Aucun utilisateur trouvé.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
