@@ -12,3 +12,4 @@ build/
 .DS_Store
 .env
 git_msg_temp.txt
+.vscode/

@@ -76,17 +76,16 @@ WSGI_APPLICATION = 'Pulpe_Fruit_Site.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'pulpe_fruit_db',      # Nom de la BDD créée à l'étape 2
-        'USER': 'Python',      # Souvent 'root' en local
-        'PASSWORD': 'Python123', # Ton mot de passe MySQL
-        'HOST': '127.0.0.1',            # Ou 'localhost'
-        'PORT': '3306',                 # Port par défaut de MySQL
+        'NAME': 'pulpe_fruit_db',
+        'USER': 'django',
+        'PASSWORD': 'django974',
+        'HOST': 'db',           # <--- Le nom du service dans ton docker-compose
+        'PORT': '3306',         # Port par défaut de MariaDB/MySQL
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators

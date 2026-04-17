@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # 1. La Base de Données (MariaDB)
+  db:
+    image: mariadb:10.11
+    container_name: projet-suivi-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: pulpe_fruit_db
+      MYSQL_USER: django
+      MYSQL_PASSWORD: django974
+      MYSQL_ROOT_PASSWORD: django974
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # 2. L'interface d'administration (phpMyAdmin)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: projet-suivi-pma
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_HOST=db
+      - MYSQL_ROOT_PASSWORD=django974
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3. L'application Django
+  web:
+    build: .
+    container_name: projet-suivi-web
+    restart: always
+    volumes:
+      - .:/app
+    # On se place directement dans le sous-dossier où est manage.py
+    working_dir: /app/Pulpe_Fruit_Site
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=pulpe_fruit_db
+      - DB_USER=django
+      - DB_PASS=django974
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
