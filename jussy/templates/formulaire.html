@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche de contrôle à réception</title>
+
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load widget_tweaks %}
+
+    <style>
+        .sheet {
+            background: white;
+            padding: 30px;
+            border: 1px solid #ccc;
+        }
+
+        .line-input input,
+        .line-input textarea,
+        .line-input select {
+            border: none !important;
+            border-bottom: 1px solid black !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            width: 100%;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .inline-field {
+            display: inline-block;
+            width: 150px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div class="container my-4">
+        <div class="sheet">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row border p-2 mb-3">
+
+                    <div class="col-4">
+                        <strong>Pulpe Mascareignes</strong><br><br>
+
+                        Rédacteur :
+                        <span class="inline-field line-input">
+                            {{ form.redacteur }}
+                        </span><br>
+
+                        Vérificateur :
+                        <span class="inline-field line-input">
+                            {{ form.verificateur }}
+                        </span><br>
+
+                        Approbateur :
+                        <span class="inline-field line-input">
+                            {{ form.approbateur }}
+                        </span>
+                    </div>
+
+                    <div class="col-4 text-center">
+                        <h6>Enregistrement</h6>
+                        <strong>Contrôle à réception</strong>
+                    </div>
+
+                    <div class="col-4">
+                        <strong></strong><br><br>
+                        
+                        Référence :
+                        <div class="line-input">{{ form.reference }}</div>
+
+                        Date de création:
+                        <div class="line-input">{{ form.date_crea }}</div>
+
+                        Date mise à jour:
+                        <div class="line-input">{{ form.date_maj }}</div>
+                    </div>
+
+                </div>
+
+                <h5 class="text-center mb-4"><strong>FICHE DE CONTRÔLE A RÉCEPTION</strong></h5>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        Date du contrôle :
+                        <div class="line-input">{{ form.date_controle }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        Produits livrés :
+                        <div class="line-input">{{ form.produit }}</div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        Fournisseur :
+                        <div class="line-input">{{ form.fournisseur }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        Quantité :
+                        <div class="line-input">{{ form.quantite }}</div>
+                    </div>
+                </div>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Élément contrôlé</th>
+                            <th>Conforme</th>
+                            <th>Non conforme</th>
+                            <th>Observations</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Propreté et état du véhicule</td>
+                            <td class="text-center">{{ form.conforme_1 }}</td>
+                            <td class="text-center">{{ form.non_conforme_1 }}</td>
+                            <td class="line-input">{{ form.observation_1 }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Intégrité des emballages</td>
+                            <td class="text-center">{{ form.conforme_2 }}</td>
+                            <td class="text-center">{{ form.non_conforme_2 }}</td>
+                            <td class="line-input">{{ form.observation_2 }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Contrôle produit</td>
+                            <td class="text-center">{{ form.conforme_3 }}</td>
+                            <td class="text-center">{{ form.non_conforme_3 }}</td>
+                            <td class="line-input">{{ form.observation_3 }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Étiquetage conforme</td>
+                            <td class="text-center">{{ form.conforme_4 }}</td>
+                            <td class="text-center">{{ form.non_conforme_4 }}</td>
+                            <td>
+                                Lot :
+                                <span class="inline-field line-input">{{ form.lot }}</span><br>
+                                DLC/DDM :
+                                <span class="inline-field line-input">{{ form.dlc }}</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Température produit</td>
+                            <td class="text-center">{{ form.conforme_5 }}</td>
+                            <td class="text-center">{{ form.non_conforme_5 }}</td>
+                            <td>
+                                Température :
+                                <span class="inline-field line-input">{{ form.temperature }}</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <div class="mb-3">
+                    <strong>Acceptation ou refus :</strong><br>
+                    {{ form.decision }}
+                </div>
+
+                <div class="mb-3">
+                    <strong>Remarques :</strong>
+                    <div class="line-input">{{ form.remarques }}</div>
+                </div>
+                <div class="d-grid mt-3">
+                <button class="btn btn-success btn-lg">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
