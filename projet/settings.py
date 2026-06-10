@@ -25,6 +25,8 @@ SECRET_KEY = 'django-insecure-ebkq9sv)z7#+l&4vbn@5^_klz#)ql47gi0nzx!16zaa#fm0hqs
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 ALLOWED_HOSTS = []
 
 
@@ -37,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'jussy',
+    'Suivi_de_production',
     'bootstrap5',
     'widget_tweaks',
 ]
